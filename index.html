@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTUS - Contrôle Personnel</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f5f7;margin:0;padding:18px;color:#222}
+.card{max-width:520px;margin:30px auto;background:white;border-radius:16px;padding:22px;box-shadow:0 3px 18px #0002}
+h1{font-size:22px;margin-top:0} .row{padding:10px 0;border-bottom:1px solid #eee}
+.label{font-size:12px;color:#777} .value{font-size:17px;font-weight:600;margin-top:3px}
+.ok{background:#e8f7ec;padding:12px;border-radius:10px;margin-bottom:16px}
+.err{background:#fdeaea;padding:14px;border-radius:10px}
+</style></head><body>
+<div class="card" id="app"></div>
+<script>
+const people=[{"Equipe": "JOUR/NUIT SHIFT (12hrs)", "shift": "", "Présence": "", "Nom et Prenom": "El Ghali Boulboul", "photo": "#VALUE!", "ID": "Art-82", "Bloc": "Salle De Controle ", "Fonction contrat": "Technicien  Balance", "N° Tel": "06 14 49 24 45", "Affectation": "Salle Contrôle Granulation", "Responsable": "Ivan & Toukmedine"}, {"Equipe": "JOUR/NUIT SHIFT (12hrs)", "shift": "", "Présence": "", "Nom et Prenom": "Ismail Errkhis", "photo": "#VALUE!", "ID": "Art-37", "Bloc": "Production", "Fonction contrat": "Operateur Solubilisation", "N° Tel": "06 39 79 70 05", "Affectation": "Salle Contrôle/Production", "Responsable": "Ivan & Toukmedine"}, {"Equipe": "JOUR/NUIT SHIFT (12hrs)", "shift": "", "Présence": "", "Nom et Prenom": "Khalil Hadarbach", "photo": "#VALUE!", "ID": "Art-13", "Bloc": "Salle De Controle ", "Fonction contrat": "Technicien  Hse", "N° Tel": "06 37 80 87 14", "Affectation": "Salle Contrôle Granulation", "Responsable": "Ivan & Toukmedine"}, {"Equipe": "JOUR/NUIT SHIFT (12hrs)", "shift": "", "Présence": "", "Nom et Prenom": "Lamlih Abdennabi ", "photo": "#VALUE!", "ID": "Art-21", "Bloc": "Chef D’Équipe Granulation", "Fonction contrat": " Chef D Equipe Granulation ", "N° Tel": "06 55 43 80 80", "Affectation": "Salle Contrôle Granulation", "Responsable": "Ivan & Toukmedine"}, {"Equipe": "JOUR/NUIT SHIFT (12hrs)", "shift": "", "Présence": "", "Nom et Prenom": "Tarik Bondok", "photo": "#VALUE!", "ID": "Art-93", "Bloc": "Salle De Controle ", "Fonction contrat": "Technicien Maintenance Preventive", "N° Tel": "06 56 96 28 91", "Affectation": "Granulation Salle Electrique  01", "Responsable": "Ivan & Toukmedine"}];
+const p=new URLSearchParams(location.search).get("id");
+const person=people.find(x=>x["ID"]===p || x["CODE"]===p);
+const app=document.getElementById("app");
+if(!person) {
+ app.innerHTML='<h1>ARTUS - Contrôle</h1><div class="err">Personne introuvable. Vérifiez le QR Code.</div>';
+} else {
+ const fields=[["Nom et Prénom","Nom et Prenom"],["Matricule","ID"],["Zone","Bloc"],["Fonction","Fonction contrat"],["Téléphone","N° Tel"],["Affectation","Affectation"],["Encadrant","Responsable"]];
+ app.innerHTML='<h1>ARTUS - Informations personnel</h1><div class="ok">✓ Personnel identifié</div>'+
+ fields.map(([a,b])=>'<div class="row"><div class="label">'+a+'</div><div class="value">'+(person[b]||"—")+'</div></div>').join("");
+}
+</script></body></html>
